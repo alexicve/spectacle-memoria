@@ -1841,3 +1841,71 @@ p + p { margin-top: 0.9rem; }
 @media (prefers-reduced-motion: reduce) {
   .teaser.is-muted .teaser__unmute { animation: none; }
 }
+
+/* 21. ANNONCE « PROCHAINE REPRÉSENTATION » (encart flottant, js/main.js) -- */
+.annonce {
+  position: fixed;
+  right: clamp(0.8rem, 2vw, 1.6rem);
+  bottom: clamp(0.8rem, 2vw, 1.6rem);
+  z-index: 1200;
+  width: min(330px, calc(100% - 1.6rem));
+  padding: 1.1rem 1.3rem 1.15rem;
+  background: var(--cream);
+  border: 2px solid var(--gold-pastel);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-l);
+  color: var(--indigo);
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+}
+.annonce.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.annonce p { margin: 0; }
+.annonce__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.annonce__title {
+  margin-top: 0.15rem !important;
+  font-family: var(--font-plume);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.annonce__date { margin-top: 0.35rem !important; font-weight: 700; }
+.annonce__lieu { color: var(--plum); }
+.annonce__link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-weight: 700;
+  color: var(--sage-deep);
+  text-decoration: none;
+}
+.annonce__link:hover { text-decoration: underline; }
+.annonce__close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--indigo);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.annonce__close:hover,
+.annonce__close:focus-visible { background: var(--paper); }
+@media (max-width: 560px) {
+  .annonce { padding: 0.85rem 1rem 0.9rem; }
+  .annonce__title { font-size: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .annonce { transition: none; transform: none; }
+}

@@ -169,4 +169,44 @@
   }
   setupPulse(".equalizer", "is-playing");
   setupPulse(".staff", "is-visible");
+
+  /* --- Annonce de la prochaine représentation (encart flottant) --------
+     Pour une nouvelle date : modifier l'objet ci-dessous (et changer "id").
+     L'encart disparaît seul après "fin" ; fermé, il ne revient plus. */
+  var ANNONCE = {
+    id: "nuits-lecture-venansault-2027",
+    fin: "2027-01-22T21:00:00+01:00",
+    surtitre: "Prochaine représentation",
+    titre: "Les Nuits de la lecture",
+    date: "Vendredi 22 janvier 2027 · 18h30",
+    lieu: "L'Îlot des Arts, Venansault",
+    lien: "https://www.google.com/maps/search/?api=1&query=%C3%8Elot%20des%20Arts%20Venansault",
+    lienTexte: "Itinéraire"
+  };
+
+  function setupAnnonce(a) {
+    if (!a || new Date() > new Date(a.fin)) return;
+    var cle = "annonce-fermee:" + a.id;
+    try { if (localStorage.getItem(cle)) return; } catch (e) {}
+
+    var box = document.createElement("aside");
+    box.className = "annonce";
+    box.setAttribute("aria-label", a.surtitre);
+    box.innerHTML =
+      '<button class="annonce__close" type="button" aria-label="Fermer l\'annonce">×</button>' +
+      '<p class="annonce__eyebrow">✦ ' + a.surtitre + '</p>' +
+      '<p class="annonce__title">' + a.titre + '</p>' +
+      '<p class="annonce__date">' + a.date + '</p>' +
+      '<p class="annonce__lieu">' + a.lieu + '</p>' +
+      (a.lien ? '<a class="annonce__link" href="' + a.lien + '" target="_blank" rel="noopener">' + a.lienTexte + ' <span aria-hidden="true">→</span></a>' : "");
+    document.body.appendChild(box);
+
+    box.querySelector(".annonce__close").addEventListener("click", function () {
+      box.classList.remove("is-visible");
+      try { localStorage.setItem(cle, "1"); } catch (e) {}
+      setTimeout(function () { box.remove(); }, 400);
+    });
+    setTimeout(function () { box.classList.add("is-visible"); }, reduceMotion ? 0 : 1200);
+  }
+  setupAnnonce(ANNONCE);
 })();
