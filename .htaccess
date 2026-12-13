@@ -16,12 +16,13 @@ RedirectMatch 404 /\.git
   </FilesMatch>
 </IfModule>
 
-# Fichiers texte (robots.txt, llms.txt) servis en UTF-8 pour les accents
-AddCharset utf-8 .txt
-
-# Signale aux assistants IA le résumé du site (llms.txt)
 <IfModule mod_headers.c>
+  # Fichiers texte (robots.txt, llms.txt) servis en UTF-8 pour les accents
+  <FilesMatch "\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+  # Signale aux assistants IA le résumé du site (llms.txt)
   <FilesMatch "\.html?$">
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain"'
   </FilesMatch>
 </IfModule>
