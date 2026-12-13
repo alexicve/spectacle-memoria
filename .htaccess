@@ -15,3 +15,13 @@ RedirectMatch 404 /\.git
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+# Fichiers texte (robots.txt, llms.txt) servis en UTF-8 pour les accents
+AddCharset utf-8 .txt
+
+# Signale aux assistants IA le résumé du site (llms.txt)
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </FilesMatch>
+</IfModule>

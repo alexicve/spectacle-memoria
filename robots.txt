@@ -1,4 +1,7 @@
+# Usages autorisés du contenu (https://contentsignals.org) :
+# moteurs de recherche et réponses des assistants IA oui, entraînement d'IA non.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /articles/_modele-article.html
 
